@@ -1,18 +1,31 @@
 {
-	"version": "2.0.0",
-	"tasks": [
-		{
+    "version": "2.0.0",
+    "tasks": [
+        {
             "type": "shell",
             "label": "Compilar proyecto",
-            "command": "C:\\mingw64\\bin\\g++.exe",
+            "command": "cmd",
             "args": [
+                "/c",
+                "C:\\mingw64\\bin\\g++.exe",
                 "-fdiagnostics-color=always",
                 "-g",
-                "-I",
-                "include",
-                "${workspaceFolder}\\src\\*.cpp",
+                "-std=c++17",
+                "-Wall",
+                "-Wextra",
+                "-I", "include",
+                "-I", "include/glad",
+                "-I", "include/GLFW",
+                "-I", "include/KHR",
+                ".\\src\\*.cpp",
+                ".\\src\\*.c",
+                ".\\src\\engine\\*.cpp",
+                "-L", "libs",
+                "-lglfw3dll",
+                "-lopengl32",
+                "-lgdi32",
                 "-o",
-                "${workspaceFolder}\\build\\main.exe"
+                ".\\build\\main.exe"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -21,14 +34,28 @@
                 "$gcc"
             ],
             "group": {
-                "kind": "build",
+                "kind": "build"
             },
-            "detail": "Compila todos los archivos .cpp de src y genera main.exe"
+            "detail": "Compila proyecto con librerías GLFW y OpenGL"
+        },
+        {
+            "type": "shell",
+            "label": "Limpiar build",
+            "command": "cmd",
+            "args": [
+                "/c",
+                "if exist build\\*.exe del /q build\\*.exe && if exist build\\*.o del /q build\\*.o"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "none",
+            "detail": "Elimina archivos compilados de la carpeta build"
         },
         {
             "type": "shell",
             "label": "Ejecutar programa",
-            "command": "${workspaceFolder}\\build\\main.exe",
+            "command": ".\\build\\main.exe",
             "options": {
                 "cwd": "${workspaceFolder}"
             },
@@ -37,8 +64,10 @@
                 "echo": true,
                 "reveal": "always",
                 "focus": false,
-                "panel": "shared"
-            }
+                "panel": "shared",
+                "showReuseMessage": false
+            },
+            "detail": "Ejecuta el programa"
         },
         {
             "label": "Compilar y ejecutar",
@@ -50,7 +79,18 @@
             "group": {
                 "kind": "build",
                 "isDefault": true
-            }
+            },
+            "detail": "Compila y ejecuta el programa"
+        },
+        {
+            "label": "Rebuild completo",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "Limpiar build",
+                "Compilar proyecto"
+            ],
+            "group": "build",
+            "detail": "Limpia y recompila todo el proyecto"
         }
-	]
+    ]
 }

@@ -4,8 +4,6 @@
 *.obj
 *.out
 *.a
-*.lib
-*.dll
 *.so
 *.dylib
 
